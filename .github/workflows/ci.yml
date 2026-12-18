@@ -39,8 +39,11 @@ jobs:
 
       - run: pnpm format:check
 
+      - name: Fetch changeset base
+        run: git fetch --no-tags origin main
+
       - name: Validate changesets
-        run: pnpm exec changeset status
+        run: pnpm exec changeset status --since=origin/main
 
   typecheck:
     name: Type Check
