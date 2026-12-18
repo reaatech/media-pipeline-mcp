@@ -37,6 +37,9 @@ jobs:
 
       - run: pnpm format:check
 
+      - name: Validate changesets
+        run: pnpm exec changeset status
+
   typecheck:
     name: Type Check
     runs-on: ubuntu-latest
